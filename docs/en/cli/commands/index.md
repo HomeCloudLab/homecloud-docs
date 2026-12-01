@@ -14,10 +14,26 @@ Complete command map for the `homecloud` binary.
 
 | Command | Auth | Description |
 |---------|------|-------------|
-| `homecloud configure` | — | Interactive Access Key profile |
+| `homecloud configure` | — | Interactive Access Key profile (`--set-default` to make it the default) |
 | `homecloud configure import` | — | Import credentials JSON |
 | `homecloud config show` | — | Show active config |
 | `homecloud login` | — | Console JWT (`--browser` for passkeys) |
+
+## Identity & access (CLI 0.3.0+)
+
+| Command | Auth | Description |
+|---------|------|-------------|
+| `homecloud me whoami` / `me permissions` / `me context` | JWT or user-bound key | Identity, effective permissions, context |
+| `homecloud me` | JWT (falls back to `whoami` with an Access Key) | Profile |
+| `homecloud me mfa` / `me devices list\|revoke` / `me update` | JWT only | MFA status, signed-in devices, settings |
+| `homecloud access-keys list\|create\|delete\|rotate` | JWT or user-bound key | Manage Access Keys (secret shown once) |
+| `homecloud iam policies\|roles\|groups\|attachments …` | JWT or user-bound key | Manage IAM (`iam.read` / `iam.manage`) |
+| `homecloud iam service-accounts list\|get` | JWT or user-bound key | Service accounts (read-only) |
+| `homecloud iam simulate\|permissions\|registry` | JWT or user-bound key | Policy simulator, effective permissions, registry |
+| `homecloud users list\|create\|update\|delete` | JWT or user-bound key | Account IAM users |
+| `homecloud users members list\|invite\|update\|remove` | JWT or user-bound key | Members and invitations |
+
+Details: [me, access-keys, iam, users](identity.md). Credential precedence: [Authentication](../authentication.md#credential-precedence).
 
 ## Accounts & apps
 

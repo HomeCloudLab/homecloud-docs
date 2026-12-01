@@ -15,6 +15,7 @@ https://homecloud-cli.so.holab.abrdns.com/releases/latest/homecloud-windows-amd6
 
 | Version | Highlights |
 |---------|------------|
+| v0.3.0 | פקודות `me`, `access-keys`, `iam`, `users`; **שינוי בסדר עדיפות אישורים** (ארגומנטים/דגלים > `--profile` מפורש > מפתחות מה-env > פרופיל ברירת מחדל; מפתחות env כבר לא גוברים על `--profile`; פרופיל מפורש חסר הוא שגיאה); `configure` קובע ברירת מחדל רק אם אין או עם `--set-default`; דורש SDK 0.6.0 |
 | v0.2.53 | `tasks` מלא (חיפוש/הקצאה/תגובות/תוויות/ארכיון/שיתוף) + `diagrams` list/get/create/patch; דורש SDK 0.5.21 |
 | v0.2.52 | `containers scale` / `force-redeploy` / `rollback` / `deployments`; דורש SDK 0.5.20 |
 | v0.2.51 | `containers` (list/create/get/delete/tasks/revisions/logs) דרך JWT → `compute.{apex}`; דורש SDK 0.5.19 |

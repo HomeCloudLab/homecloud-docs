@@ -15,6 +15,7 @@ https://homecloud-cli.so.holab.abrdns.com/releases/latest/homecloud-windows-amd6
 
 | Version | Highlights |
 |---------|------------|
+| v0.3.0 | `me`, `access-keys`, `iam`, `users` commands; **credential precedence change** (constructor/flags > explicit `--profile` > env keys > default profile; env keys no longer override `--profile`; missing explicit profile is an error); `configure` only sets the default when none exists or with `--set-default`; needs SDK 0.6.0 |
 | v0.2.53 | Full `tasks` CLI (search/assign/comment/labels/archive/share) + `diagrams` list/get/create/patch; needs SDK 0.5.21 |
 | v0.2.52 | `containers scale` / `force-redeploy` / `rollback` / `deployments`; needs SDK 0.5.20 |
 | v0.2.51 | `containers` (list/create/get/delete/tasks/revisions/logs) via JWT → `compute.{apex}`; needs SDK 0.5.19 |

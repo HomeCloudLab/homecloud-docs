@@ -74,6 +74,23 @@ homecloud --profile production so ls media
 
 Credentials file: `~/.homecloud/credentials`
 
+`homecloud configure` makes the profile the default **only** when no default exists yet or you pass `--set-default`; it prints which profile is the default.
+
+## Credential precedence
+
+Highest wins (CLI 0.3.0+ / SDK 0.6.0+):
+
+1. `--access-key-id` / `--secret-access-key` flags (SDK: constructor arguments)
+2. Explicit profile — `--profile`, `HOMECLOUD_PROFILE` / `HC_PROFILE`
+3. Environment keys — `HOMECLOUD_ACCESS_KEY_ID` + `HOMECLOUD_SECRET_ACCESS_KEY` (or `HC_*`)
+4. `default_profile` from `~/.homecloud/credentials`
+
+!!! important
+    Environment access keys **no longer override** `--profile`. Exporting keys for account A can never leak into `homecloud --profile B …`; the env keys are ignored (and reported by `homecloud config show` as `env_keys_ignored`).
+
+- Naming a profile that does not exist fails with `Profile not found: <name>. Run: homecloud configure --profile <name>`.
+- `homecloud config show` reports `credential_source`: `cli-flag`, `env`, `profile:<name>` or `none`.
+
 ## Related
 
 - [Install](install.md)  

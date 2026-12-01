@@ -222,13 +222,41 @@ except HomeCloudError as exc:
 
 | Variable | Short | Effect |
 |----------|-------|--------|
-| `HOMECLOUD_PROFILE` | `HC_PROFILE` | Active profile |
-| `HOMECLOUD_ACCESS_KEY_ID` | `HC_ACCESS_KEY_ID` | Access key |
-| `HOMECLOUD_SECRET_ACCESS_KEY` | `HC_SECRET_ACCESS_KEY` | Secret |
+| `HOMECLOUD_PROFILE` | `HC_PROFILE` | Explicit profile (beats env keys) |
+| `HOMECLOUD_ACCESS_KEY_ID` | `HC_ACCESS_KEY_ID` | Access key — used only when no profile is explicit |
+| `HOMECLOUD_SECRET_ACCESS_KEY` | `HC_SECRET_ACCESS_KEY` | Secret — used only when no profile is explicit |
 | `HOMECLOUD_ACCOUNT_ID` | `HC_ACCOUNT_ID` | Optional account |
 | `HOMECLOUD_APEX` | `HC_APEX` | Platform domain |
 
 Credentials file: `~/.homecloud/credentials` (JSON multi-profile).
+
+### Credential precedence (0.6.0+)
+
+Highest wins: constructor `access_key=`/`secret_key=` > explicit profile (`profile=`, `HOMECLOUD_PROFILE`/`HC_PROFILE`) > environment access keys > `default_profile` in the credentials file.
+
+- Env keys never override an explicit profile (they are ignored and `client.config_summary()["env_keys_ignored"]` is `True`).
+- An explicit profile that does not exist raises `NotConfiguredError("Profile not found: <name>. Run: homecloud configure --profile <name>")`.
+- `client.config_summary()["credential_source"]` is `constructor`, `env`, `profile:<name>` or `none`.
+- The same rules apply to `AsyncHomeCloud` and the Node.js SDK.
+
+## Identity, Access Keys, IAM, Users (0.6.0+)
+
+```python
+client.identity.whoami()                    # user-bound Access Key or JWT
+client.identity.effective_permissions()
+client.identity.me()                        # JWT only (API rejects SigV1 on /auth/*)
+
+client.access_keys.list()                   # list(user_id=...) for another user
+key = client.access_keys.create(name="ci")  # secret returned once
+client.access_keys.rotate(name="ci")        # create new key, then delete the old one
+
+client.iam.simulate("so:GetObject", resource="*")
+client.iam.list_policies()                  # also: roles, groups, attachments, trust, service accounts
+client.users.list()
+client.users.members.invite("bob@example.com", access_template="reader")
+```
+
+`client.me` is an alias of `client.identity`. The SDK adds no permission logic: a missing permission is the API's 403 (`Permission denied: <perm>`). `me`, `update_me`, `mfa_status`, `devices` and `revoke_device` require a console JWT (`client.login(...)`).
 
 ## Relation to the CLI
 

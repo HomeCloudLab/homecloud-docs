@@ -73,6 +73,19 @@ homecloud --profile production so ls media
 
 קובץ אישורים: `~/.homecloud/credentials`
 
+`homecloud configure` קובע את הפרופיל כברירת מחדל **רק** אם אין עדיין ברירת מחדל או עם `--set-default`.
+
+### סדר עדיפות אישורים (CLI 0.3.0+ / SDK 0.6.0+)
+
+מהגבוה לנמוך:
+
+1. דגלי `--access-key-id` / `--secret-access-key` (ב-SDK: ארגומנטים ל-constructor)
+2. פרופיל מפורש — `--profile`, `HOMECLOUD_PROFILE` / `HC_PROFILE`
+3. מפתחות סביבה — `HOMECLOUD_ACCESS_KEY_ID` + `HOMECLOUD_SECRET_ACCESS_KEY` (או `HC_*`)
+4. `default_profile` מתוך `~/.homecloud/credentials`
+
+מפתחות env **לא גוברים** על `--profile` (הם מתעלמים ומדווחים כ-`env_keys_ignored`). פרופיל מפורש שלא קיים נכשל ב-`Profile not found: <name>. Run: homecloud configure --profile <name>`. `homecloud config show` מציג `credential_source`.
+
 ## Related
 
 - [Install](install.md)  
