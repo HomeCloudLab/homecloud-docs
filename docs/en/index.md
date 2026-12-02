@@ -19,7 +19,8 @@ They are written for **account owners, developers, and DevOps** who build and ru
 | Deploy an app from a template | [Applications](guides/applications.md) |
 | Push Docker images | [Image Registry (IR)](guides/registry.md) |
 | Send and read email | [Mail](guides/mail.md) |
-| Automate with scripts | [CLI](cli/index.md) · [SDK](sdk/index.md) · [Terraform](terraform/index.md) |
+| Connect AI assistants (Cursor / Claude) | [MCP](mcp/index.md) |
+| Automate with scripts | [CLI](cli/index.md) · [SDK](sdk/index.md) · [MCP](mcp/index.md) · [Terraform](terraform/index.md) |
 
 ## How HomeCloud is organized (for users)
 
@@ -55,5 +56,6 @@ Your platform uses one apex domain (for example `holab.abrdns.com`):
 | Registry | `ir.{apex}` | Private container images |
 | Databases | `*.mdb.{apex}` | Managed DB connection endpoints |
 | Secrets | `secrets.{apex}` | Secrets data plane |
+| Remote MCP | `mcp.{apex}` | Streamable HTTP MCP server (`/mcp/`) |
 
 You normally open the **console** URL your admin or signup page gave you. The other hostnames appear in connection strings, CLI config, and SDK clients.

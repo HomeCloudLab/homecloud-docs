@@ -35,6 +35,24 @@ Complete command map for the `homecloud` binary.
 
 Details: [me, access-keys, iam, users](identity.md). Credential precedence: [Authentication](../authentication.md#credential-precedence).
 
+## Operations, audit & quotas (CLI 0.3.0+)
+
+| Command | Auth | Description |
+|---------|------|-------------|
+| `homecloud operations get <id>` | JWT or user-bound key | Check async operation status, progress, and errors (`resources.read`) |
+| `homecloud audit list` | JWT or user-bound key | Account audit log with `--limit`, `--action`, `--resource-type`, `--user-id` (`audit.read`) |
+| `homecloud quotas list` | JWT or user-bound key | Account quota limits and current usage |
+
+## MCP helpers
+
+| Command | Auth | Description |
+|---------|------|-------------|
+| `homecloud mcp env` | Console session | Export `HC_ACCESS_TOKEN` for Cursor / Claude Code (`--shell`, `--persist`) |
+| `homecloud mcp token` | User-bound Access Key | Exchange SigV1 key for a short-lived (~1h) Remote MCP JWT |
+| `homecloud mcp print-token` | Console session | Print current Console JWT to stdout |
+
+Setup guide: [MCP setup](../../mcp/setup.md).
+
 ## Accounts & apps
 
 | Command | Auth | Description |
@@ -47,8 +65,11 @@ Details: [me, access-keys, iam, users](identity.md). Credential precedence: [Aut
 
 | Command | Auth | Description |
 |---------|------|-------------|
-| `homecloud queues list` | JWT | List queues (`--live` for depths) |
-| `homecloud queues get` | JWT | Queue details |
+| `homecloud queues list` | Access Key (SigV1) or JWT | List queues (`--live` for depths) |
+| `homecloud queues get` | Access Key (SigV1) or JWT | Queue details |
+| `homecloud queues create` | Access Key (SigV1) or JWT | Create queue (`resources.create`) |
+| `homecloud queues update` | Access Key (SigV1) or JWT | Update visibility, retention, DLQ retries (`resources.update`) |
+| `homecloud queues delete` | Access Key (SigV1) or JWT | Delete queue (`resources.delete`, `--yes`) |
 | `homecloud mq send` | Access Key | Publish message(s) |
 | `homecloud mq receive` | Access Key | Receive messages |
 | `homecloud mq delete` | Access Key | Delete by sequence |
@@ -57,16 +78,19 @@ Details: [me, access-keys, iam, users](identity.md). Credential precedence: [Aut
 | `homecloud mq delete-dlq` | Access Key | Delete DLQ message |
 | `homecloud mq purge-dlq` | Access Key | Purge DLQ |
 
-## Secrets (data plane)
+## Secrets
 
 | Command | Auth | Description |
 |---------|------|-------------|
-| `homecloud secrets create` | Access Key | Create secret (optional initial values) |
+| `homecloud secrets list` | Access Key (SigV1) or JWT | List secret metadata (no values; `secrets.read`) |
+| `homecloud secrets describe` | Access Key (SigV1) or JWT | Secret metadata, version, key names (`secrets.read`) |
+| `homecloud secrets create` | Access Key (SigV1) or JWT | Create secret (optional initial values) |
+| `homecloud secrets delete` | Access Key (SigV1) or JWT | Delete secret and all versions (`secrets.delete`, `--yes`) |
 | `homecloud secrets get` | Access Key | Get values (`--format json\|env\|yaml`) |
-| `homecloud secrets put` | Access Key | Replace entire value map |
+| `homecloud secrets put` | Access Key | Replace entire value map (`--merge` to upsert) |
 | `homecloud secrets set` | Access Key | Upsert `KEY=VALUE` pairs |
 
-Details: [mq](mq.md).
+Details: [secrets](secrets.md), [mq](mq.md).
 
 ## Object storage (`so`)
 
@@ -85,10 +109,12 @@ Details: [so](so.md).
 | Command | Auth | Description |
 |---------|------|-------------|
 | `homecloud fn list` | session / key as configured | List functions |
-| `homecloud fn invoke` | | Invoke with JSON payload |
-| `homecloud fn url` | | Show / manage function URL info |
-| `homecloud fn logs` | | Fetch logs |
-| `homecloud fn watch` | | Follow activity |
+| `homecloud fn get` | JWT or Access Key | Function details (runtime, handler, limits, latest version) |
+| `homecloud fn versions list` | JWT or Access Key | List deployed versions (`function.read`) |
+| `homecloud fn invoke` | Access Key (HMAC) | Invoke with JSON payload via Function URL |
+| `homecloud fn url` | JWT | Show / manage function URL info |
+| `homecloud fn logs` | JWT | Fetch logs (`--follow` for live SSE) |
+| `homecloud fn watch` | JWT | Wait for next invocation and stream live SSE logs |
 
 Details: [fn](fn.md).
 
@@ -146,6 +172,8 @@ Details: [tasks](tasks.md). Guide: [Tasks](../../guides/tasks.md).
 | `homecloud diagrams get` | JWT or user-bound key | Diagram + document |
 | `homecloud diagrams create` | JWT or user-bound key | Create diagram |
 | `homecloud diagrams patch` | JWT or user-bound key | Update name/description/document |
+| `homecloud diagrams delete` | JWT or user-bound key | Delete diagram (`diagrams.delete`, `--yes`) |
+| `homecloud diagrams shares list\|create\|revoke` | JWT or user-bound key | Public share links for a diagram |
 
 Details: [diagrams](diagrams.md). Guide: [Diagrams](../../guides/diagrams.md).
 
@@ -154,8 +182,11 @@ Details: [diagrams](diagrams.md). Guide: [Diagrams](../../guides/diagrams.md).
 | Command | Auth | Description |
 |---------|------|-------------|
 | `homecloud ir login` | Access Key | `docker login` helper |
-| `homecloud ir repo list\|create` | | Repositories |
-| `homecloud ir usage` | | Storage usage |
+| `homecloud ir get-login-password` | Access Key | Print secret for `--password-stdin` |
+| `homecloud ir repo list\|create\|get\|delete` | Access Key or JWT | Manage IR repositories (`--yes` on delete) |
+| `homecloud ir tags list` | Access Key or JWT | List pushed tags & digests |
+| `homecloud ir lifecycle get\|put` | Access Key or JWT | Manage `keep_last` / `protected_tags` retention policy |
+| `homecloud ir usage` | Access Key or JWT | Storage usage |
 
 Details: [ir](ir.md).
 

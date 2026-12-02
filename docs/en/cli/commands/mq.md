@@ -51,12 +51,15 @@ homecloud mq purge-dlq my-queue
 
 After **max receive count** worker deliveries without delete, the message moves to the DLQ when the last visibility window expires (no extra `receive` required).
 
-## queues (console JWT)
+## queues (Access Key SigV1 or console JWT)
 
 ```bash
 homecloud queues list
 homecloud queues list --live
 homecloud queues get my-queue
+homecloud queues create my-queue --visibility-timeout 30 --max-receive-count 3 --message-retention 3600
+homecloud queues update my-queue --visibility-timeout 60 --max-receive-count 5
+homecloud queues delete my-queue --yes
 ```
 
 `--live` / `get` include depth (`messages`), `inflight`, and `dlq_messages`.
@@ -64,10 +67,8 @@ homecloud queues get my-queue
 ## Prerequisites
 
 - Access Key with `mq:*` or `*` (for `mq *`)
-- Console login for `queues list` / `queues get`
-- Queue must exist (create in Console → Queues)
+- Access Key (SigV1) or console login with `resources.read|create|update|delete` for `queues *`
 
 ```bash
-homecloud login --username alice
 homecloud queues list --live
 ```

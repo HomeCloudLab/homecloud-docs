@@ -2,15 +2,15 @@
 
 פקודות Functions.
 
-## list
-
-דורש התחברות לקונסול:
+## list, get ו-versions
 
 ```bash
-homecloud login --username alice
 homecloud fn list
-homecloud fn list --output json
+homecloud fn get hello
+homecloud fn versions list hello
 ```
+
+`fn list` משתמש בהתחברות לקונסול; `fn get` ו-`fn versions list` עובדים עם Access Key (`function.read`) או התחברות לקונסול.
 
 ## invoke
 
@@ -72,6 +72,7 @@ homecloud fn watch hello --follow-timeout 180
 
 - הפונקציה קיימת ופורסה ([מדריך Functions](../../guides/functions.md))
 - `fn list` / `fn url` / `fn logs` / `fn watch` → התחברות לקונסול
+- `fn get` / `fn versions list` → Access Key (`function.read`) או התחברות לקונסול
 - `fn invoke` → Access Key + Function URL מופעל
 
 ## קשור

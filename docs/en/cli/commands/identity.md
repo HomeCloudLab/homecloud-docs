@@ -88,4 +88,13 @@ homecloud users members remove <user-id> --yes
 
 Users commands need `iam.manage`; members list/update/remove need `members.manage`, invite needs `members.invite`.
 
+## operations, audit & quotas
+
+```bash
+homecloud operations get <operation-id>             # async op status/progress (resources.read)
+homecloud audit list [--limit 50] [--action …]      # account audit log (audit.read)
+homecloud audit list --resource-type bucket --user-id <uuid>
+homecloud quotas list                               # quota limits & current usage
+```
+
 See also: [Authentication](../authentication.md), [IAM guide](../../guides/iam.md), [Access Keys](../../getting-started/access-keys.md).

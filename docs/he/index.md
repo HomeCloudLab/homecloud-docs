@@ -19,7 +19,8 @@
 | לפרוס אפליקציה מתבנית | [Applications](guides/applications.md) |
 | לדחוף תמונות Docker | [Image Registry (IR)](guides/registry.md) |
 | לשלוח ולקרוא דוא״ל | [Mail](guides/mail.md) |
-| לאוטומט עם סקריפטים | [CLI](cli/index.md) · [SDK](sdk/index.md) · [Terraform](terraform/index.md) |
+| לחבר עוזרי AI (Cursor / Claude) | [MCP](mcp/index.md) |
+| לאוטומט עם סקריפטים | [CLI](cli/index.md) · [SDK](sdk/index.md) · [MCP](mcp/index.md) · [Terraform](terraform/index.md) |
 
 ## איך HomeCloud מאורגן (למשתמשים)
 
@@ -55,5 +56,6 @@
 | Registry | `ir.{apex}` | תמונות קונטיינר פרטיות |
 | Databases | `*.mdb.{apex}` | נקודות חיבור ל-DB מנוהל |
 | Secrets | `secrets.{apex}` | data plane לסודות |
+| Remote MCP | `mcp.{apex}` | שרת Streamable HTTP MCP (`/mcp/`) |
 
 בדרך כלל פותחים את כתובת ה**קונסול** שהאדמין או דף ההרשמה נתנו. שאר ה-hostnames מופיעים במחרוזות חיבור, בהגדרות CLI ובקליינטי SDK.

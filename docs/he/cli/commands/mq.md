@@ -51,12 +51,15 @@ homecloud mq purge-dlq my-queue
 
 אחרי **מקסימום שליפות** ל-worker בלי מחיקה, ההודעה עוברת ל-DLQ כשנגמר חלון ה-visibility האחרון (בלי `receive` נוסף).
 
-## queues (JWT קונסול)
+## queues (Access Key SigV1 או JWT קונסול)
 
 ```bash
 homecloud queues list
 homecloud queues list --live
 homecloud queues get my-queue
+homecloud queues create my-queue --visibility-timeout 30 --max-receive-count 3 --message-retention 3600
+homecloud queues update my-queue --visibility-timeout 60 --max-receive-count 5
+homecloud queues delete my-queue --yes
 ```
 
 `--live` / `get` כוללים עומק (`messages`), `inflight` ו-`dlq_messages`.
@@ -64,10 +67,8 @@ homecloud queues get my-queue
 ## דרישות קדם
 
 - Access Key עם `mq:*` או `*` (עבור `mq *`)
-- התחברות לקונסול ל-`queues list` / `queues get`
-- התור חייב להתקיים (צרו ב-Console → Queues)
+- Access Key (SigV1) או התחברות לקונסול עם `resources.read|create|update|delete` עבור `queues *`
 
 ```bash
-homecloud login --username alice
 homecloud queues list --live
 ```

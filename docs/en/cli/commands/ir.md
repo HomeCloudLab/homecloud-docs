@@ -32,13 +32,20 @@ Prints the Access Key secret to stdout for `--password-stdin` (CI / scripts):
 homecloud ir get-login-password | docker login --username "$HOMECLOUD_ACCESS_KEY_ID" --password-stdin ir.holab.abrdns.com
 ```
 
-## repo
+## repo, tags & lifecycle
+
+Works with **Access Key SigV1** or console JWT:
 
 ```bash
-homecloud login --username alice
 homecloud ir repo list
 homecloud ir repo create myapp
-homecloud ir repo create myapp --output json
+homecloud ir repo get myapp
+homecloud ir repo delete myapp --yes
+
+homecloud ir tags list myapp
+homecloud ir lifecycle get myapp
+homecloud ir lifecycle put myapp --keep-last 10 --protect-tag prod --protect-tag stable
+homecloud ir lifecycle put myapp --clear-protected
 ```
 
 ## usage

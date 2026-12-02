@@ -56,14 +56,17 @@ homecloud diagrams list
 | [All commands](commands/index.md) | Table of every command group |
 | [configure](commands/configure.md) | Save Access Key profiles |
 | [login](commands/login.md) | Browser / password session |
+| [me / iam / users / audit](commands/identity.md) | Identity, Access Keys, IAM, users, operations, audit, quotas |
 | [so](commands/so.md) | Object storage |
-| [mq](commands/mq.md) | Message queues |
-| [fn](commands/fn.md) | Functions |
-| [ir](commands/ir.md) | Image registry |
+| [mq](commands/mq.md) | Message queues & queue lifecycle |
+| [secrets](commands/secrets.md) | Secrets metadata and key/value data plane |
+| [fn](commands/fn.md) | Functions & versions |
+| [containers](commands/containers.md) | Managed containers |
+| [ir](commands/ir.md) | Image registry, tags & lifecycle |
 | [mail](commands/mail.md) | Mail |
 | [tasks](commands/tasks.md) | Tasks tracker |
-| [MCP](mcp.md) | Platform MCP server for AI tools |
-| [diagrams](commands/diagrams.md) | Architecture diagrams |
+| [diagrams](commands/diagrams.md) | Architecture diagrams & shares |
+| [MCP](../mcp/index.md) | Dedicated Remote MCP guide & tool catalog |
 | [Releases](releases.md) | Version history / update |
 
 ## Output formats

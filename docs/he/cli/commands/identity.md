@@ -37,4 +37,13 @@ homecloud users members list|invite|update|remove
 
 מדיניות, תפקידים וקבוצות מקבלים UUID **או** שם. קריאה דורשת `iam.read`, כתיבה `iam.manage`; חברים: `members.manage` / `members.invite`.
 
+## operations, audit ו-quotas
+
+```bash
+homecloud operations get <operation-id>             # מצב ושגיאות של פעולה אסינכרונית (resources.read)
+homecloud audit list [--limit 50] [--action …]      # יומן ביקורת חשבוני (audit.read)
+homecloud audit list --resource-type bucket --user-id <uuid>
+homecloud quotas list                               # מגבלות מכסה וניצולת נוכחית
+```
+
 ראו גם: [אימות](../authentication.md), [IAM](../../guides/iam.md).

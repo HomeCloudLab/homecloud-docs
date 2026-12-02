@@ -55,6 +55,7 @@ plugins:
             Guides: מדריכים
             CLI: CLI
             SDK: SDK
+            MCP: MCP
             Terraform: Terraform
   - tags
 
@@ -113,7 +114,6 @@ nav:
       - cli/index.md
       - cli/install.md
       - cli/authentication.md
-      - cli/mcp.md
       - cli/commands/index.md
       - cli/commands/configure.md
       - cli/commands/login.md
@@ -135,6 +135,10 @@ nav:
       - sdk/nodejs.md
       - sdk/go.md
       - sdk/java.md
+  - MCP:
+      - mcp/index.md
+      - mcp/setup.md
+      - mcp/tools.md
   - Terraform:
       - terraform/index.md
 

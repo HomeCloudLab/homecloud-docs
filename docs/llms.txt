@@ -34,17 +34,30 @@
 - [Install](https://docs.web.holab.abrdns.com/cli/install/)
 - [Authentication](https://docs.web.holab.abrdns.com/cli/authentication/)
 - [Commands](https://docs.web.holab.abrdns.com/cli/commands/)
+- [Identity & access (`me`, `access-keys`, `iam`, `users`, `audit`, `quotas`, `operations`)](https://docs.web.holab.abrdns.com/cli/commands/identity/)
 - [so](https://docs.web.holab.abrdns.com/cli/commands/so/)
-- [mq](https://docs.web.holab.abrdns.com/cli/commands/mq/)
+- [mq & queues](https://docs.web.holab.abrdns.com/cli/commands/mq/)
+- [secrets](https://docs.web.holab.abrdns.com/cli/commands/secrets/)
 - [fn](https://docs.web.holab.abrdns.com/cli/commands/fn/)
+- [containers](https://docs.web.holab.abrdns.com/cli/commands/containers/)
 - [ir](https://docs.web.holab.abrdns.com/cli/commands/ir/)
 - [mail](https://docs.web.holab.abrdns.com/cli/commands/mail/)
+- [tasks](https://docs.web.holab.abrdns.com/cli/commands/tasks/)
+- [diagrams](https://docs.web.holab.abrdns.com/cli/commands/diagrams/)
 
 ## SDK
 
 - [SDK overview](https://docs.web.holab.abrdns.com/sdk/)
 - [Python](https://docs.web.holab.abrdns.com/sdk/python/)
 - [Node.js](https://docs.web.holab.abrdns.com/sdk/nodejs/)
+- [Go](https://docs.web.holab.abrdns.com/sdk/go/)
+- [Java](https://docs.web.holab.abrdns.com/sdk/java/)
+
+## MCP
+
+- [MCP overview](https://docs.web.holab.abrdns.com/mcp/): Remote Streamable HTTP MCP server (`mcp.{apex}/mcp/`)
+- [Setup & clients](https://docs.web.holab.abrdns.com/mcp/setup/): OAuth Cursor plugin, Console JWT (`mcp env`), Access Key exchange (`mcp token`)
+- [Tool reference](https://docs.web.holab.abrdns.com/mcp/tools/): Every MCP tool across Tasks, SO/MQ, Platform, and Containers with IAM permissions
 
 ## Hebrew
 

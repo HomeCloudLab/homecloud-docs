@@ -14,10 +14,44 @@
 
 | פקודה | Auth | תיאור |
 |-------|------|-------|
-| `homecloud configure` | — | פרופיל Access Key אינטראקטיבי |
+| `homecloud configure` | — | פרופיל Access Key אינטראקטיבי (`--set-default` לקביעת ברירת מחדל) |
 | `homecloud configure import` | — | ייבוא JSON של אישורים |
 | `homecloud config show` | — | הצגת תצורה פעילה |
 | `homecloud login` | — | JWT קונסול (`--browser` ל-passkeys) |
+
+## זהות והרשאות (CLI 0.3.0+)
+
+| פקודה | Auth | תיאור |
+|-------|------|-------|
+| `homecloud me whoami` / `me permissions` / `me context` | JWT או מפתח קשור למשתמש | זהות, הרשאות אפקטיביות והקשר |
+| `homecloud me` | JWT (עם Access Key בלבד — חוזר ל-`whoami`) | פרופיל משתמש |
+| `homecloud me mfa` / `me devices list\|revoke` / `me update` | JWT בלבד | מצב MFA, מכשירים מחוברים, הגדרות |
+| `homecloud access-keys list\|create\|delete\|rotate` | JWT או מפתח קשור למשתמש | ניהול Access Keys (הסוד מוצג פעם אחת) |
+| `homecloud iam policies\|roles\|groups\|attachments …` | JWT או מפתח קשור למשתמש | ניהול IAM (`iam.read` / `iam.manage`) |
+| `homecloud iam service-accounts list\|get` | JWT או מפתח קשור למשתמש | חשבונות שירות (קריאה בלבד) |
+| `homecloud iam simulate\|permissions\|registry` | JWT או מפתח קשור למשתמש | סימולטור מדיניות, הרשאות אפקטיביות, רישום פעולות |
+| `homecloud users list\|create\|update\|delete` | JWT או מפתח קשור למשתמש | משתמשי IAM בחשבון |
+| `homecloud users members list\|invite\|update\|remove` | JWT או מפתח קשור למשתמש | חברים והזמנות |
+
+פרטים: [me, access-keys, iam, users](identity.md). סדר עדיפות אישורים: [אימות](../authentication.md).
+
+## פעולות, ביקורת ומכסות (CLI 0.3.0+)
+
+| פקודה | Auth | תיאור |
+|-------|------|-------|
+| `homecloud operations get <id>` | JWT או מפתח קשור למשתמש | סטטוס, התקדמות ושגיאות של פעולה אסינכרונית (`resources.read`) |
+| `homecloud audit list` | JWT או מפתח קשור למשתמש | יומן ביקורת עם `--limit`, `--action`, `--resource-type`, `--user-id` (`audit.read`) |
+| `homecloud quotas list` | JWT או מפתח קשור למשתמש | מגבלות מכסה וניצולת בחשבון |
+
+## עזרי MCP
+
+| פקודה | Auth | תיאור |
+|-------|------|-------|
+| `homecloud mcp env` | סשן קונסול | ייצוא `HC_ACCESS_TOKEN` ל-Cursor / Claude Code (`--shell`, `--persist`) |
+| `homecloud mcp token` | Access Key של משתמש | המרת מפתח SigV1 ל-JWT קצר־חיים (~שעה) ל-Remote MCP |
+| `homecloud mcp print-token` | סשן קונסול | הדפסת Console JWT ל-stdout |
+
+מדריך הגדרה: [הגדרת MCP](../../mcp/setup.md).
 
 ## חשבונות ואפליקציות
 
@@ -31,8 +65,11 @@
 
 | פקודה | Auth | תיאור |
 |-------|------|-------|
-| `homecloud queues list` | JWT | רשימת תורים (`--live` לעומקים) |
-| `homecloud queues get` | JWT | פרטי תור |
+| `homecloud queues list` | Access Key (SigV1) או JWT | רשימת תורים (`--live` לעומקים) |
+| `homecloud queues get` | Access Key (SigV1) או JWT | פרטי תור |
+| `homecloud queues create` | Access Key (SigV1) או JWT | יצירת תור (`resources.create`) |
+| `homecloud queues update` | Access Key (SigV1) או JWT | עדכון visibility, retention ו-DLQ (`resources.update`) |
+| `homecloud queues delete` | Access Key (SigV1) או JWT | מחיקת תור (`resources.delete`, `--yes`) |
 | `homecloud mq send` | Access Key | פרסום הודעה/הודעות |
 | `homecloud mq receive` | Access Key | קבלת הודעות |
 | `homecloud mq delete` | Access Key | מחיקה לפי sequence |
@@ -41,14 +78,19 @@
 | `homecloud mq delete-dlq` | Access Key | מחיקת הודעת DLQ |
 | `homecloud mq purge-dlq` | Access Key | ניקוי DLQ |
 
-## Secrets (data plane)
+## Secrets
 
 | פקודה | Auth | תיאור |
-|---------|------|-------------|
+|-------|------|-------|
+| `homecloud secrets list` | Access Key (SigV1) או JWT | רשימת מטא־דאטה של סודות (ללא ערכים; `secrets.read`) |
+| `homecloud secrets describe` | Access Key (SigV1) או JWT | מטא־דאטה של סוד: גרסה, שמות מפתחות וגודל (`secrets.read`) |
+| `homecloud secrets create` | Access Key (SigV1) או JWT | יצירת סוד (אופציונלית עם ערכים ראשוניים) |
+| `homecloud secrets delete` | Access Key (SigV1) או JWT | מחיקת סוד וכל גרסאותיו (`secrets.delete`, `--yes`) |
 | `homecloud secrets get` | Access Key | שליפת ערכים (`--format json\|env\|yaml`) |
-| `homecloud secrets put` | Access Key | החלפת כל מפת הערכים |
+| `homecloud secrets put` | Access Key | החלפת כל מפת הערכים (`--merge` לעדכון חלקי) |
+| `homecloud secrets set` | Access Key | הוספה/עדכון זוגות `KEY=VALUE` |
 
-פרטים: [mq](mq.md).
+פרטים: [secrets](secrets.md), [mq](mq.md).
 
 ## Object storage (`so`)
 
@@ -67,10 +109,12 @@
 | פקודה | Auth | תיאור |
 |-------|------|-------|
 | `homecloud fn list` | session / key as configured | רשימת פונקציות |
-| `homecloud fn invoke` | | Invoke עם מטען JSON |
-| `homecloud fn url` | | הצגה / ניהול מידע Function URL |
-| `homecloud fn logs` | | שליפת לוגים |
-| `homecloud fn watch` | | מעקב אחר פעילות |
+| `homecloud fn get` | JWT או Access Key | פרטי פונקציה (runtime, handler, מגבלות, גרסה אחרונה) |
+| `homecloud fn versions list` | JWT או Access Key | רשימת גרסאות פרוסות (`function.read`) |
+| `homecloud fn invoke` | Access Key (HMAC) | Invoke עם מטען JSON דרך Function URL |
+| `homecloud fn url` | JWT | הצגה / ניהול מידע Function URL |
+| `homecloud fn logs` | JWT | שליפת לוגים (`--follow` ל-SSE חי) |
+| `homecloud fn watch` | JWT | המתנה להרצה הבאה וסטרימינג SSE חי |
 
 פרטים: [fn](fn.md).
 
@@ -126,6 +170,8 @@
 | `homecloud diagrams get` | JWT או מפתח קשור למשתמש | דיאגרמה + document |
 | `homecloud diagrams create` | JWT או מפתח קשור למשתמש | יצירת דיאגרמה |
 | `homecloud diagrams patch` | JWT או מפתח קשור למשתמש | עדכון שם/תיאור/document |
+| `homecloud diagrams delete` | JWT או מפתח קשור למשתמש | מחיקת דיאגרמה (`diagrams.delete`, `--yes`) |
+| `homecloud diagrams shares list\|create\|revoke` | JWT או מפתח קשור למשתמש | ניהול קישורי שיתוף ציבוריים לדיאגרמה |
 
 פרטים: [diagrams](diagrams.md). מדריך: [דיאגרמות](../../guides/diagrams.md).
 
@@ -134,8 +180,11 @@
 | פקודה | Auth | תיאור |
 |-------|------|-------|
 | `homecloud ir login` | Access Key | עוזר `docker login` |
-| `homecloud ir repo list\|create` | | Repositories |
-| `homecloud ir usage` | | שימוש באחסון |
+| `homecloud ir get-login-password` | Access Key | הדפסת סיסמה ל-`--password-stdin` |
+| `homecloud ir repo list\|create\|get\|delete` | Access Key או JWT | ניהול מאגרי IR (`--yes` במחיקה) |
+| `homecloud ir tags list` | Access Key או JWT | רשימת תגיות ו-digests |
+| `homecloud ir lifecycle get\|put` | Access Key או JWT | מדיניות שמירה (`keep_last` / `protected_tags`) |
+| `homecloud ir usage` | Access Key או JWT | שימוש באחסון |
 
 פרטים: [ir](ir.md).
 

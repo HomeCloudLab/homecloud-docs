@@ -2,15 +2,15 @@
 
 Functions commands.
 
-## list
-
-Requires console login:
+## list, get & versions
 
 ```bash
-homecloud login --username alice
 homecloud fn list
-homecloud fn list --output json
+homecloud fn get hello
+homecloud fn versions list hello
 ```
+
+`fn list` uses console login; `fn get` and `fn versions list` work with Access Key (`function.read`) or console login.
 
 ## invoke
 
@@ -72,6 +72,7 @@ Exit code `1` if `--wait` seconds pass with no new invocation.
 
 - Function exists and is deployed ([Functions guide](../../guides/functions.md))
 - `fn list` / `fn url` / `fn logs` / `fn watch` → console login
+- `fn get` / `fn versions list` → Access Key (`function.read`) or console login
 - `fn invoke` → Access Key + Function URL enabled
 
 ## Related

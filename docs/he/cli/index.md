@@ -56,14 +56,17 @@ homecloud diagrams list
 | [כל הפקודות](commands/index.md) | טבלה של כל קבוצות הפקודות |
 | [configure](commands/configure.md) | שמירת פרופילי Access Key |
 | [login](commands/login.md) | סשן דפדפן / סיסמה |
+| [me / iam / users / audit](commands/identity.md) | זהות, Access Keys, IAM, משתמשים, operations, audit, quotas |
 | [so](commands/so.md) | Object storage |
-| [mq](commands/mq.md) | Message queues |
-| [fn](commands/fn.md) | Functions |
-| [ir](commands/ir.md) | Image registry |
+| [mq](commands/mq.md) | Message queues וניהול תורים |
+| [secrets](commands/secrets.md) | מטא־דאטה וערכי סודות |
+| [fn](commands/fn.md) | Functions וגרסאות |
+| [containers](commands/containers.md) | קונטיינרים מנוהלים |
+| [ir](commands/ir.md) | Image registry, תגיות ומדיניות שמירה |
 | [mail](commands/mail.md) | Mail |
 | [tasks](commands/tasks.md) | משימות |
-| [MCP](mcp.md) | שרת MCP לפלטפורמה (כלי AI) |
-| [diagrams](commands/diagrams.md) | דיאגרמות |
+| [diagrams](commands/diagrams.md) | דיאגרמות וקישורי שיתוף |
+| [MCP](../mcp/index.md) | מדריך ה-MCP הייעודי וקטלוג הכלים |
 | [שחרורים](releases.md) | היסטוריית גרסאות / עדכון |
 
 ## פורמטי פלט
