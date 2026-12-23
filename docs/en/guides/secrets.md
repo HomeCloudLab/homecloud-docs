@@ -38,6 +38,10 @@ Delete unused secrets to reduce exposure. Update consumers first so deploys do n
 
 All surfaces share one model: a flat map of string keys to string values.
 
+Use 1–253 ASCII letters, digits, dots, hyphens or underscores for a **key**. A single dot and names beginning with `..` are not allowed. Put email addresses and other special characters in the **value**, for example `email=person@example.com`. The console checks keys before saving. An invalid key returns `422` from the API without changing the stored version, for both replace and merge.
+
+If the secret was created but the initial write failed, choose **Retry saving values** in the same dialog. This saves the values without trying to create the secret again.
+
 | Format | Example |
 |--------|---------|
 | JSON | `{ "API_KEY": "…", "DATABASE_URL": "…" }` |

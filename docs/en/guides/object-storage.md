@@ -29,7 +29,11 @@ The platform may create account-owned buckets for product features:
 | `diagrams-{account_number}` | Diagram node images |
 | `fn-artifacts-{account_number}` | Function version packages |
 
-These are billable and appear under **Show account service buckets**. Non-root users can list them but cannot open, browse, edit, or delete them. The account **root** user has full access like any normal bucket. Do not create buckets with these reserved name prefixes yourself.
+These buckets are billable. Turn on **Show account service buckets** to see them. The name prefixes above are reserved; you cannot create buckets with them.
+
+Standard SO permissions apply per action. The account **root** user (including on self-signup accounts) and users with full SO admin access can open, update, and delete these buckets. Delegates can perform only the actions granted to them. Listing buckets alone does not grant read or write access.
+
+**Warning:** Deleting objects can break task attachments, diagrams, or function versions. Recreating the bucket will not restore deleted objects.
 
 ### Browse and upload objects
 

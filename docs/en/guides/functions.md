@@ -148,7 +148,9 @@ The console list soft-refreshes on Realtime Gateway `function.invoke.*` hints. W
 
 Do not treat `warm=false` alone as “code never ran”. Use `phase` / logs / `error_message` to separate control-plane prepare failures from runtime failures.
 
-When a version artifact lives in Object Storage (`so://fn-artifacts-{account_number}/…`), the control plane passes that URI to `homecloud-fn` and the FN pod **pulls** the zip during `preparing` (via an internal API). Inline base64 packages remain supported for older versions without an SO URI. The artifacts bucket is an account service bucket (list-only for non-root in the console).
+When a version artifact lives in Object Storage (`so://fn-artifacts-{account_number}/…`), the control plane passes that URI to `homecloud-fn` and the FN pod **pulls** the zip during `preparing` (via an internal API). Inline base64 packages remain supported for older versions without an SO URI.
+
+In **Object Storage**, turn on **Show account service buckets** to see the account’s artifacts bucket. Standard SO permissions apply per action. Deleting a package can prevent that function version from running. Recreating the bucket will not restore the package.
 
 See [CLI `fn`](../cli/commands/fn.md) for flags.
 
